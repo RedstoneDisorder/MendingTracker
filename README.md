@@ -1,4 +1,4 @@
-# Mending Tracker
+# MendingTracker
 
 (placeholder for badges)
 
