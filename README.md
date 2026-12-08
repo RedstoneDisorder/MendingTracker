@@ -1,4 +1,4 @@
-# Mending Tracker
+# MendingTracker
 ![Modrinth Downloads](https://img.shields.io/modrinth/dt/kLfekvnT?logo=modrinth)
 ![Modrinth Version](https://img.shields.io/modrinth/v/kLfekvnT)
 
