@@ -11,9 +11,9 @@ import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.components.debug.DebugEntryCategory;
-import net.minecraft.client.gui.components.debug.DebugScreenEntries;
 import net.minecraft.client.gui.components.debug.DebugScreenEntryStatus;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -79,14 +79,14 @@ public class MendingTracker implements ClientModInitializer {
 
 		Minecraft client = Minecraft.getInstance();
 
-		HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS,Identifier.fromNamespaceAndPath(MOD_ID, "mending_overlay"), (graphics, tickCounter) -> {
+		HudElementRegistry.attachElementAfter(VanillaHudElements.MISC_OVERLAYS,Identifier.fromNamespaceAndPath(MOD_ID, "mending_overlay"), (graphics) -> {
 
 			Component message = Component.literal("Equipment pieces to mend: ").append(Component.literal(String.valueOf(damagedItems)).withStyle(ChatFormatting.GREEN)).append(Component.literal(", XP required: ")).append(Component.literal(String.valueOf((durabilityNeeded.intValue() + 1) / 2)).withStyle(ChatFormatting.GREEN));
 			Font font = client.font;
 
 			// HORRENDOUS IF STATEMENT INCOMING, PROGRAMMERS PLEASE CLOSE YOUR EYES!!!
 
-			if (!client.debugEntries.isOverlayVisible() && DebugScreenEntries.allEntries().entrySet().stream().noneMatch(entry -> entry.getValue().category().equals(DebugEntryCategory.SCREEN_TEXT) && client.debugEntries.getStatus(entry.getKey()).equals(DebugScreenEntryStatus.ALWAYS_ON))) {
+			if (!client.debugEntries.isOverlayVisible() && BuiltInClientRegistries.DEBUG_SCREEN_ENTRY.registryKeySet().stream().noneMatch(entry -> BuiltInClientRegistries.DEBUG_SCREEN_ENTRY.getValue(entry).category().equals(DebugEntryCategory.SCREEN_TEXT) && client.debugEntries.getStatus(entry).equals(DebugScreenEntryStatus.ALWAYS_ON))) {
 				int messageWidth = font.width(message);
 
 				int baseXpos = effectiveXpos * client.getWindow().getGuiScaledWidth() / 100;
