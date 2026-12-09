@@ -3,8 +3,7 @@ plugins {
 	id 'maven-publish'
 }
 
-version = project.mod_version + "_mc" + project.target_version
-group = project.maven_group
+version = project.version + "_mc" + project.target_version
 
 repositories {
 	// Add repositories to retrieve artifacts from in here.
